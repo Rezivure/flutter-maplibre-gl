@@ -2310,6 +2310,10 @@ final class MapLibreMapController
       return;
     }
     mapView.onPause();
+    // The location component stops its own updates with the MapView, but not the listener that
+    // forwards positions to Dart: without this the GPS stays on in the background (#1094).
+    // onResume starts it again.
+    stopListeningForLocationUpdates();
   }
 
   @Override
